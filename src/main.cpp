@@ -499,17 +499,35 @@ void CVisualizationShadertoy::Launch(int preset)
   double t2 = MeasurePerformance(m_usedShaderFile, size2);
 
   double expected_fps = 40.0;
+  double budget = 1000.0 / expected_fps;
   // time per pixel for rendering fragment shader
   double B = (t2 - t1) / (size2 * size2 - size1 * size1);
   // time to render to screen
   double A = t2 - size2 * size2 * B;
   // how many pixels get the desired fps
-  double pixels = (1000.0 / expected_fps - A) / B;
-  m_state.fbwidth = sqrtf(pixels * Width() / Height());
-  if (m_state.fbwidth >= Width())
-    m_state.fbwidth = 0;
-  else if (m_state.fbwidth < 320)
-    m_state.fbwidth = 320;
+  double pixels = 0.0;
+  // The conditions are written so that NaN takes the safe branch and never reaches the cast.
+  if (!(B > 0.0))
+  {
+    // no measurable per-pixel cost: only whether the shader is fast enough at all matters
+    m_state.fbwidth = (t1 < budget && t2 < budget) ? 0 : 320;
+  }
+  else
+  {
+    pixels = (budget - A) / B;
+    if (!(pixels > 0.0))
+      m_state.fbwidth = 320; // the fixed cost alone exceeds the budget
+    else
+    {
+      float width = sqrtf(pixels * Width() / Height());
+      if (!(width < Width()))
+        m_state.fbwidth = 0;
+      else if (width < 320)
+        m_state.fbwidth = 320;
+      else
+        m_state.fbwidth = static_cast<int>(width);
+    }
+  }
   m_state.fbheight = m_state.fbwidth * Height() / Width();
 
 #ifdef DEBUG_PRINT
