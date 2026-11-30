@@ -1,3 +1,6 @@
+23.0.0
+- Initial Kodi v23 Q release
+
 [B]22.1.1[/B]
 - Updated GLM from 1.0.1 to 1.0.3
 - Updated JsonCpp from 1.9.4 to 1.9.8
