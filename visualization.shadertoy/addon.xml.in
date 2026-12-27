@@ -27,6 +27,7 @@
       <screenshot>resources/screenshot-06.jpg</screenshot>
     </assets>
     <summary lang="bs_BA">Vizualizacije iz Shadertoy-a</summary>
+    <summary lang="ca_ES">Visualitzacions de Shadertoy</summary>
     <summary lang="cs_CZ">Vizualizace ze Shadertoy</summary>
     <summary lang="da_DK">Visualiseringer fra Shadertoy</summary>
     <summary lang="de_DE">Visualisierungen von Shadertoy</summary>
@@ -39,6 +40,7 @@
     <summary lang="sv_SE">Visualiseringar från Shadertoy</summary>
     <summary lang="zh_CN">来自ShaderToy的可视化效果</summary>
     <description lang="bs_BA">Ova vizualizacija muzike zasnovana je na GPU programima baziranim na Shadertoy-u.</description>
+    <description lang="ca_ES">Aquesta visualització musical es basa en programes de GPU de Shadertoy.</description>
     <description lang="cs_CZ">Tato hudební vizualizace je založena na GPU programech ze Shadertoy.</description>
     <description lang="da_DK">Denne musikvisualisering er baseret på Shadertoy-baserede GPU-programmer.</description>
     <description lang="de_DE">Diese Musikvisualisierung basiert auf Shadertoy-basierten GPU-Programmen.</description>
